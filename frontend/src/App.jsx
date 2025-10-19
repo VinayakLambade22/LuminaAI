@@ -17,6 +17,11 @@ function App() {
   const [newChat, setNewChat] = useState(true);
   const [allThreads, setAllThreads] = useState([]);
   const { getToken, isLoaded, isSignedIn } = useAuth();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
 
   const makeAuthenticatedRequest = async (url, options = {}) => {
     const token = await getToken();
@@ -79,6 +84,8 @@ function App() {
     setAllThreads,
     getAllThreads,
     makeAuthenticatedRequest,
+    isSidebarOpen,
+    toggleSidebar,
   };
 
   return (

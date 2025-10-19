@@ -18,6 +18,7 @@ function ChatWindow() {
     setNewChat,
     getAllThreads,
     makeAuthenticatedRequest,
+    toggleSidebar,
   } = useContext(MyContext);
 
   const [loading, setLoading] = useState(false);
@@ -122,6 +123,9 @@ function ChatWindow() {
   return (
     <div className="chatWindow">
       <div className="navbar">
+        <button className="hamburger-menu" onClick={toggleSidebar}>
+          <i className="fa-solid fa-bars"></i>
+        </button>
         <span>
           LuminaAI <i className="fa-solid fa-chevron-down"></i>
         </span>

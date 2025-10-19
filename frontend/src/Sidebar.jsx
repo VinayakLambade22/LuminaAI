@@ -16,14 +16,11 @@ function Sidebar() {
     setPrevChats,
     getAllThreads,
     makeAuthenticatedRequest,
+    isSidebarOpen,
+    toggleSidebar,
   } = useContext(MyContext);
 
-  const [isOpen, setIsOpen] = useState(false);
   const [loadingThread, setLoadingThread] = useState(null);
-
-  const toggleSidebar = () => {
-    setIsOpen((prev) => !prev);
-  };
 
   const createNewChat = () => {
     setNewChat(true);
@@ -87,7 +84,7 @@ function Sidebar() {
   };
 
   return (
-    <section className={`sidebar ${isOpen ? "" : "collapsed"}`}>
+    <section className={`sidebar ${isSidebarOpen ? "" : "collapsed"}`}>
       <div className="logoDiv">
         <img src="/blacklogo.png" alt="gpt logo" className="logo" />
         <span className="logoSidebar" onClick={toggleSidebar}>
@@ -104,7 +101,7 @@ function Sidebar() {
         </span>
       </div>
 
-      {isOpen ? (
+      {isSidebarOpen ? (
         <>
           <button className="newChat" onClick={createNewChat}>
             <span className="newChatIcon">
