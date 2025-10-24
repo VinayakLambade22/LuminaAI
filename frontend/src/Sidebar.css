@@ -19,17 +19,18 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  margin-inline: 0.4rem;
+  margin-inline: 0.2rem;
   cursor: pointer;
+  position: relative;
 }
 
 .logo {
-  width: 25px;
-  height: 25px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background-color: var(--text-primary);
   object-fit: cover;
-  transition: all 0.3s ease;
+  transition: opacity 0.3s ease;
 }
 
 .logoSidebar {
@@ -76,15 +77,21 @@
 }
 
 .sidebar.collapsed .logoSidebar {
-  display: none;
+  opacity: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
 
 .sidebar.collapsed .logoDiv:hover .logo {
-  display: none;
+  opacity: 0;
 }
 
 .sidebar.collapsed .logoDiv:hover .logoSidebar {
-  display: block;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .collapsedNewChat {
@@ -189,8 +196,8 @@
 
 @media (max-width: 1024px) {
   .logo {
-    width: 25px;
-    height: 25px;
+    width: 30px;
+    height: 30px;
   }
 
   .logoSidebar svg {
@@ -200,13 +207,67 @@
 }
 
 @media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -320px;
+    top: 0;
+    z-index: 1000;
+    width: 320px !important;
+    transition: left 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .sidebar.mobile-open {
+    left: 0 !important;
+  }
+
+  /* Force full sidebar display on mobile */
+  .sidebar .newChat,
+  .sidebar .history,
+  .sidebar .sign,
+  .sidebar .newChatText {
+    display: flex !important;
+  }
+
+  .sidebar .history {
+    display: block !important;
+  }
+
+  .sidebar .collapsedNewChat {
+    display: none !important;
+  }
+
+  .sidebar.collapsed {
+    width: 320px !important;
+    left: -320px;
+  }
+
+  .sidebar.collapsed.mobile-open {
+    left: 0 !important;
+  }
+
+  /* Make logoSidebar always visible on mobile */
+  .sidebar .logoSidebar {
+    opacity: 1 !important;
+    position: static !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  .sidebar .logoDiv {
+    justify-content: space-between;
+  }
+
   .logo {
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
   }
 
   .logoSidebar svg {
-    width: 15px;
-    height: 15px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .sign {
+    justify-content: center;
   }
 }

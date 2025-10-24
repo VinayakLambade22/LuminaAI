@@ -16,6 +16,7 @@ function App() {
   const [prevChats, setPrevChats] = useState([]);
   const [newChat, setNewChat] = useState(true);
   const [allThreads, setAllThreads] = useState([]);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { getToken, isLoaded, isSignedIn } = useAuth();
 
   const makeAuthenticatedRequest = async (url, options = {}) => {
@@ -79,6 +80,8 @@ function App() {
     setAllThreads,
     getAllThreads,
     makeAuthenticatedRequest,
+    isSidebarOpen,
+    setIsSidebarOpen,
   };
 
   return (
@@ -90,6 +93,10 @@ function App() {
 
         <SignedIn>
           <MyContext.Provider value={providerValues}>
+            <div 
+              className={`sidebar-overlay ${isSidebarOpen ? "active" : ""}`}
+              onClick={() => setIsSidebarOpen(false)}
+            />
             <Sidebar />
             <ChatWindow />
           </MyContext.Provider>

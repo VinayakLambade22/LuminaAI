@@ -18,6 +18,8 @@ function ChatWindow() {
     setNewChat,
     getAllThreads,
     makeAuthenticatedRequest,
+    isSidebarOpen,
+    setIsSidebarOpen,
   } = useContext(MyContext);
 
   const [loading, setLoading] = useState(false);
@@ -122,9 +124,20 @@ function ChatWindow() {
   return (
     <div className="chatWindow">
       <div className="navbar">
-        <span>
-          LuminaAI <i className="fa-solid fa-chevron-down"></i>
-        </span>
+        <div className="navbar-left">
+          <button
+            className={`hamburger-menu ${isSidebarOpen ? "active" : ""}`}
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            aria-label="Toggle menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <span>
+            LuminaAI <i className="fa-solid fa-chevron-down"></i>
+          </span>
+        </div>
         <div className="userSection">
           <button className="themeToggle" onClick={toggleTheme}>
             {isDarkMode ? (

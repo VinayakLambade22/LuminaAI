@@ -16,13 +16,21 @@ function Sidebar() {
     setPrevChats,
     getAllThreads,
     makeAuthenticatedRequest,
+    isSidebarOpen,
+    setIsSidebarOpen,
   } = useContext(MyContext);
 
   const [isOpen, setIsOpen] = useState(false);
   const [loadingThread, setLoadingThread] = useState(null);
 
   const toggleSidebar = () => {
-    setIsOpen((prev) => !prev);
+    // On mobile, close the sidebar
+    if (window.innerWidth <= 768) {
+      setIsSidebarOpen(false);
+    } else {
+      // On desktop, toggle collapsed state
+      setIsOpen((prev) => !prev);
+    }
   };
 
   const createNewChat = () => {
@@ -50,6 +58,10 @@ function Sidebar() {
       setPrevChats(res);
       setNewChat(false);
       setReply(null);
+
+      if (window.innerWidth <= 768) {
+        setIsSidebarOpen(false);
+      }
     } catch (err) {
       console.error("Error loading thread:", err);
       // Optionally show an error message to the user
@@ -59,7 +71,7 @@ function Sidebar() {
   };
 
   const deleteThread = async (threadId, e) => {
-    e.stopPropagation(); // now e will be passed correctly
+    e.stopPropagation();
 
     try {
       const response = await makeAuthenticatedRequest(
@@ -86,8 +98,16 @@ function Sidebar() {
     }
   };
 
+  const sidebarClasses = `sidebar ${!isOpen ? "collapsed" : ""} ${
+    isSidebarOpen ? "mobile-open" : ""
+  }`;
+
+  const showFullContent =
+    (window.innerWidth <= 768 && isSidebarOpen) ||
+    (window.innerWidth > 768 && isOpen);
+
   return (
-    <section className={`sidebar ${isOpen ? "" : "collapsed"}`}>
+    <section className={sidebarClasses}>
       <div className="logoDiv">
         <img src="/blacklogo.png" alt="gpt logo" className="logo" />
         <span className="logoSidebar" onClick={toggleSidebar}>
@@ -104,7 +124,7 @@ function Sidebar() {
         </span>
       </div>
 
-      {isOpen ? (
+      {showFullContent ? (
         <>
           <button className="newChat" onClick={createNewChat}>
             <span className="newChatIcon">

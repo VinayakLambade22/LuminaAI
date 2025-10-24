@@ -23,6 +23,12 @@
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
 .navbar span {
   margin: 0 2rem;
   display: flex;
@@ -30,10 +36,49 @@
   gap: 10px;
 }
 
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 24px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 1rem;
+  z-index: 10;
+}
+
+.hamburger-menu span {
+  width: 24px;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  margin: 0;
+}
+
+.hamburger-menu:hover span {
+  background-color: var(--accent-color);
+}
+
+.hamburger-menu.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger-menu.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-menu.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
 .userSection {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 10px;
   margin: 0 2rem;
 }
 
@@ -42,7 +87,7 @@
   border: none;
   color: var(--text-primary);
   cursor: pointer;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   padding: 5px;
   border-radius: 50%;
   display: flex;
@@ -222,12 +267,41 @@ input:focus {
 }
 
 @media (max-width: 768px) {
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .navbar span {
+    margin: 0 1rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  .userSection {
+    margin: 0 1rem;
+    gap: 10px;
+  }
+
+  .themeToggle {
+    font-size: 1.4rem;
+    margin-right: 0.5rem;
+  }
+
   .inputBox {
     max-width: 95%;
   }
-  
+
   .stop-generating-button {
     font-size: 0.8rem;
     padding: 6px 12px;
+  }
+
+  input {
+    padding: 18px 55px;
+    font-size: 0.85rem;
+  }
+
+  .info {
+    font-size: 0.7rem;
+    padding: 0 1.5rem;
   }
 }
